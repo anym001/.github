@@ -78,7 +78,7 @@ class CheckTest(unittest.TestCase):
         for name in FILES[:3]:
             (self.root / name).unlink()
         lines = self.good.splitlines(keepends=True)
-        text = "".join(lines[:2] + lines[8:]).replace("/LICENSE)", "/SECURITY.md)")
+        text = "".join(lines[:2] + lines[8:]).replace("/LICENSE)", "/README.md)")
         self.assert_ok(text)
 
     def test_opening(self):
@@ -104,12 +104,15 @@ class CheckTest(unittest.TestCase):
         self.assert_ok(self.good + "\n[label]: https://example.com\n")
 
     def test_links(self):
-        self.assert_reported("blob/HEAD/SECURITY.md", "blob/HEAD/MISSING.md", "does not exist")
+        self.assert_reported("anym001/.github/blob/HEAD/SECURITY.md", "anym001/some-tool/blob/HEAD/MISSING.md", "does not exist")
         self.assert_reported("- A machine", "- [A](#nowhere) machine", "section does not exist")
         self.assert_ok(self.good.replace("- A machine", "- [A](#quick-start) machine"))
 
+    def test_own_community_files(self):
+        self.assert_ok(self.good.replace("anym001/.github/blob", "anym001/some-tool/blob"))
+
     def test_relative_links(self):
-        link = "https://github.com/anym001/some-tool/blob/HEAD/SECURITY.md"
+        link = "https://github.com/anym001/.github/blob/HEAD/SECURITY.md"
         self.assert_reported(link, "SECURITY.md", "relative links break on Docker Hub")
         self.without_docker_hub()
         self.assert_ok(self.good.replace(link, "SECURITY.md"))

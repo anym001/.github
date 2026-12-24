@@ -45,17 +45,20 @@ For a new project, start from the [template](../templates/README.md).
 
 ## Closing sections
 
-Use this wording and adapt the names. Leave out the sentence on security issues if the
-repository doesn't accept private vulnerability reports.
+Use this wording and adapt the names:
 
 ```markdown
 ## Contributing
 
 Bug reports and pull requests are welcome. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/anym001/.github/blob/HEAD/CONTRIBUTING.md).
 Please report security issues privately, as described in
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](https://github.com/anym001/.github/blob/HEAD/SECURITY.md).
 ```
+
+The links lead to the shared files. A repository has its own `CONTRIBUTING.md` or
+`SECURITY.md` only if it needs rules that the shared one doesn't cover; the links then lead to
+its own file.
 
 | License | Text |
 |---|---|

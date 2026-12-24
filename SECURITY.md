@@ -22,6 +22,15 @@ Helpful in a report:
 
 Please leave out personal data, passwords and tokens.
 
+You get a reply as soon as possible. Please allow a reasonable time for a fix before you
+make the vulnerability public.
+
+## Packaged software
+
+Some repositories only package someone else's software, for example as a Docker image. Please
+report a vulnerability in that software to its own project. Report it here if it concerns the
+packaging: the image, the build, the verification of downloads or the start script.
+
 ## Supported versions
 
 Security fixes are made for the latest release only.

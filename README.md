@@ -12,16 +12,19 @@ files.
 - **[README style](docs/readme-style.md):** structure, badges, wording and links
 - **[README template](templates/README.md):** the starting point for a new project
 - **[README check](#readme-check):** a GitHub Action that reports deviations from the style
+- **[Checklist for a new repository](docs/new-repository.md):** settings, branch protection
+  and files
 - **Default [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md):** GitHub shows
   them in every public repository that doesn't have its own
 
 ## Quick start
 
-For a new repository:
+For a new repository, work through the [checklist](docs/new-repository.md). To add only the
+README style:
 
 1. Copy [`templates/README.md`](templates/README.md) and replace `PROJECT`, `REPO` and `YEAR`.
    Remove badges and sections that don't apply.
-2. Add the [README check](#readme-check) to the workflow that runs on pull requests.
+2. Add the [README check](#readme-check) as a workflow.
 3. If there is a `CLAUDE.md`, add this line, so that Claude Code follows the style too:
 
    ```markdown
@@ -30,7 +33,22 @@ For a new repository:
 
 ## README check
 
+Save this as `.github/workflows/readme.yml`, with the current commit SHAs and versions:
+
 ```yaml
+name: README
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: README check
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@<sha> # vX.Y.Z
       - uses: anym001/.github/actions/readme-check@<sha> # vX.Y.Z
 ```
