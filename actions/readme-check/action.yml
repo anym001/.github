@@ -1,0 +1,17 @@
+name: README check
+description: >
+  Check a repository's README against the shared README style: title, badges,
+  section names and order, footer and links. Needs a checkout, works offline.
+
+inputs:
+  readme:
+    description: Path to the README. Its directory is taken as the repository root.
+    default: README.md
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        README: ${{ inputs.readme }}
+      run: python3 "$GITHUB_ACTION_PATH/check_readme.py" "$README"
